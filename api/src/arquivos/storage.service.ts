@@ -223,12 +223,14 @@ export class StorageService {
     return `ws/${workspaceId}/${kind.toLowerCase()}/${randomUUID()}.${EXT[mimeType] ?? 'bin'}`;
   }
 
-  /** URL pré-assinada de PUT, presa ao Content-Length e Content-Type declarados (UPLOAD_MODE=direct). */
-  async presignPut(key: string, opts: { contentType: string; contentLength: number; expiresInSec: number }): Promise<string> {
+  /** URL pré-assinada de PUT, presa ao Content-Type e, quando declarado, ao Content-Length (UPLOAD_MODE=direct).
+   *  Sem contentLength (leitura-lambda-v1: a Lambda sobe frames de tamanho desconhecido): presa só ao Content-Type. */
+  async presignPut(key: string, opts: { contentType: string; contentLength?: number; expiresInSec: number }): Promise<string> {
+    const comTamanho = opts.contentLength !== undefined;
     return getSignedUrl(
       this.s3,
-      new PutObjectCommand({ Bucket: this.bucket, Key: key, ContentType: opts.contentType, ContentLength: opts.contentLength }),
-      { expiresIn: opts.expiresInSec, signableHeaders: new Set(['content-type', 'content-length']) },
+      new PutObjectCommand({ Bucket: this.bucket, Key: key, ContentType: opts.contentType, ...(comTamanho ? { ContentLength: opts.contentLength } : {}) }),
+      { expiresIn: opts.expiresInSec, signableHeaders: new Set(comTamanho ? ['content-type', 'content-length'] : ['content-type']) },
     );
   }
 

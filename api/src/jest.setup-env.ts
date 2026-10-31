@@ -53,6 +53,8 @@ process.env.DIRECT_URL = urlDeTeste;
 // Opt-in explícito pra herdar do api/.env: API_TEST_PERMITIR_LIVE=1 (nunca na suíte normal nem no QA).
 if (process.env.API_TEST_PERMITIR_LIVE !== '1') {
   process.env.RENDER_IMPL = 'fake';
+  process.env.ANALYZE_IMPL = 'local'; // leitura-lambda-v1: spec que testa a Lambda injeta um invocador falso
+  process.env.ANALYZE_LAMBDA_FUNCTION = '';
   process.env.META_MODE = 'mock';
   for (const k of [
     'RENDER_LAMBDA_KINDS', 'REMOTION_AWS_ACCESS_KEY_ID', 'REMOTION_AWS_SECRET_ACCESS_KEY', 'REMOTION_LAMBDA_FUNCTION', 'REMOTION_SERVE_URL',
