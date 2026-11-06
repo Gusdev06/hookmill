@@ -247,10 +247,13 @@ export function buildHeadlineInput(spec: HeadlineSpec, ctx: AutoEditContext, opt
     }
   }
 
+  const rostoHint = m ? rostoPrincipal(src, m as never) : null;
   return {
     kind: 'remix-keep', renderId: ctx.renderId, templateId: 'remix-keep',
     canvas: { width: W, height: H, fps, frameCount },
     baseVideoUrl: src.videoUrl, audioPassthroughUrl: src.videoUrl, overlays: [], textLayers: camadas, language: spec.language,
     ...(protegidas.length && { outputProtectedBands: faixasProtegidasNaSaidaRemix(protegidas, { width: W, height: H, fps, frameCount }) }),
+    // editor universal F-U2: auto reframe numa caixa nova (a composição ignora)
+    ...(rostoHint && { faceHint: { x: rostoHint.cx - rostoHint.w / 2, y: rostoHint.cy - rostoHint.h / 2, w: rostoHint.w, h: rostoHint.h } }),
   };
 }

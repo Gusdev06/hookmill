@@ -24,6 +24,7 @@
 import type { AutoInsight, AutoVariationType, FrameTemplateId, StaticRenderStage, StaticTextCheck, BlockFn, BrainField, FormatCode, IterateBatch, IterateConfig, IteratePiece, IterateStatus, LibraryItem, PieceFile, PieceFormat, PieceFormatState, PieceStatus, SwapReason, UserRef, VariationAxis, WhyLine } from "@/lib/api/types"
 import type { PieceHeadline, WaitingBatchRef } from "@/lib/api/types"
 import { db, mockArt, mockId, MOCK_VIDEO, save as saveDb } from "./db"
+import { entryOf as editorEntryU, pieceEditorView } from "./editor-universal"
 import { blobUrl } from "./variar"
 import { sampleLocked } from "./amostra"
 
@@ -39,8 +40,9 @@ const USD_PER_SEC = 0.01 // transcription + teardown with frames (mock)
 const PLAN_USD = 0.02
 const FORMATS: FormatCode[] = ["9x16", "4x5", "1x1"]
 const AXIS: Record<AutoVariationType, VariationAxis> = {
+  AI_VIDEO: 'DIVERSITY',
   CUT: "ITERATION", COLD_OPEN: "ITERATION", HOOK_TEXT: "ITERATION", ENDCARD: "ITERATION",
-  SPLIT_LP: "DIVERSITY", STORY: "DIVERSITY", REVIEW: "DIVERSITY", NATIVE_SEARCH: "DIVERSITY", STATIC: "DIVERSITY", FRAME: "DIVERSITY", HEADLINE: "ITERATION", CHAT_DM: "DIVERSITY", PERSON_MOTION: "DIVERSITY",
+  SPLIT_LP: "DIVERSITY", STORY: "DIVERSITY", REVIEW: "DIVERSITY", NATIVE_SEARCH: "DIVERSITY", STATIC: "DIVERSITY", FRAME: "DIVERSITY", HEADLINE: "ITERATION", CHAT_DM: "DIVERSITY", PERSON_MOTION: "DIVERSITY", LIST_OVERLAY: "DIVERSITY",
 }
 // ───────────── frames (§B2/§B7) ─────────────
 const FRAME_IDS: FrameTemplateId[] = [
@@ -413,6 +415,8 @@ function toLibrary(b: MIter, p: MPiece, now: number) {
   }
   db.library.unshift(item as LibraryItem)
   saveDb()
+  // the piece's creativeId has to survive a reload: the editor (handlers-editor-universal) finds the piece by it
+  saveIter()
 }
 
 // ───────────── view (GET /iterate/:id) ─────────────
@@ -542,7 +546,7 @@ function iterViewRaw(b: MIter, now: number): IterateBatch {
       : p.frame && s === "ready" ? frameStill(p.frame) : phase?.imageReady ? { id: `f_${p.id}_poster`, url: running?.text && twoImages(running.text) ? "/mock/static-volta.jpg" : "/mock/static-2k.jpg", mimeType: "image/jpeg" } : null
     const retake = still && s === "ready" && textCheck?.status === "mismatch" && !running
     return {
-      id: p.id, index: p.index, type: p.type, code: code(b, p), axis: AXIS[p.type], change: pt() ? p.change.pt : p.change.en, status: s,
+      id: p.id, index: p.index, type: p.type, code: code(b, p) + (launched && p.creativeId && editorEntryU(p.creativeId).exported ? "-ED" : ""), axis: AXIS[p.type], change: pt() ? p.change.pt : p.change.en, status: s,
       previewReady: files.some((f) => f.format === "9x16"), media: still ? "image" : "video",
       render: running ? {
         format: running.format, progress: still ? 0 : Math.round(((now - running.startAt) / (running.endAt - running.startAt)) * 100), frame: still ? null : Math.round(((now - running.startAt) / (running.endAt - running.startAt)) * frames), frames: still ? null : frames,
@@ -565,6 +569,8 @@ function iterViewRaw(b: MIter, now: number): IterateBatch {
         ? { mode: p.variant as PieceHeadline["mode"], original: p.variant === "add" ? null : HEADLINE_ORIGINAL, ...HEADLINES[p.n % HEADLINES.length] }
         : null,
       textCheck,
+      // editor-universal-v1 §7.5: Edit on the card (FRAME/HEADLINE once the 9:16 is ready), Edited badge, export pending
+      editor: launched ? pieceEditorView(p.creativeId, p.type, s === "ready") : null,
       suggestedPrimaryText: p.frame === "read_caption" ? L("Most people stretch in the morning. That's the mistake. Here is what 10 minutes at night does instead…", "Quase todo mundo alonga de manhã. Esse é o erro. Veja o que 10 minutos à noite fazem no lugar…") : null,
     } as IteratePiece
   })

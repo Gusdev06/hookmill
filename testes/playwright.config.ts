@@ -81,6 +81,8 @@ export default defineConfig({
       timeout: 600_000,
       use: { baseURL: ENV.webUrl, browserName: 'chromium', channel: CHROME, viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
     },
+    // QA 01/11 (templates-creditos-v1): isolamento, pagador, Gerar duplo, validações e admin contra a API do QA
+    { name: 'qa0111-api', testDir: './specs/qa-0111-api', timeout: 900_000 },
     // Estático montado (A) + molduras (B1) — estatico-montado-e-molduras-v1 (25/10). Pendente até as entregas da §C.1:
     // os projetos só existem com E2E_EM=1, então `contrato`/`e2e`/`iterate` não mudam. Cada spec ainda pula sozinho
     // (motivo no relatório) enquanto a API do QA não tiver a entrega (harness/estatico-molduras.ts › entrega()).
