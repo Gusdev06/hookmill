@@ -1,7 +1,7 @@
 {
   "mode": "mock",
   "paidProviderSpend": 0,
-  "batchId": "cmw27xvk1001422z0cknxxxtt",
+  "batchId": "cmw4w52nr002222xf45ev62xx",
   "sceneCount": 4,
   "voices": [
     "Casual_Guy",
@@ -9,7 +9,7 @@
     "Casual_Guy",
     "Calm_Woman"
   ],
-  "bytes": 6844282,
+  "bytes": 19853,
   "renderInput": {
     "fps": 30,
     "format": "VERTICAL_9_16",
@@ -47,7 +47,7 @@
             "startSec": 1.917
           }
         ],
-        "clipUrl": "http://localhost:9000/maquina-anuncios-test/ws/cmw27xvi5000122z0cxpgvcxl/scene_clip/2a843113-56aa-4265-9e92-83860d74bd62.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=maquina%2F20261104%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261104T143532Z&X-Amz-Expires=21600&X-Amz-Signature=3daab02ae433f46b5e1d3897d04a05af87f9aeb61dc18520993c4366f244a37c&X-Amz-SignedHeaders=host&x-id=GetObject",
+        "clipUrl": "http://localhost:9000/maquina-anuncios-test/ws/cmw4w52cf000r22xfjoyb8g84/scene_clip/cfa7b266-51a2-47b6-af05-ab882fcea1ee.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=maquina%2F20261106%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261106T112914Z&X-Amz-Expires=21600&X-Amz-Signature=740fede2165c3f6e84dc2387348f8ea24c4c683c8a20e1e70a9ac4643fd32da1&X-Amz-SignedHeaders=host&x-id=GetObject",
         "durationSec": 2.5
       },
       {
@@ -98,7 +98,7 @@
             "startSec": 3.111
           }
         ],
-        "clipUrl": "http://localhost:9000/maquina-anuncios-test/ws/cmw27xvi5000122z0cxpgvcxl/scene_clip/2ed6e43e-b593-4823-bf9c-87513baaa7bc.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=maquina%2F20261104%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261104T143532Z&X-Amz-Expires=21600&X-Amz-Signature=1b75f206445d33b43f6087e398beed75286600f0a4c9c5cd27d151303c59b0a8&X-Amz-SignedHeaders=host&x-id=GetObject",
+        "clipUrl": "http://localhost:9000/maquina-anuncios-test/ws/cmw4w52cf000r22xfjoyb8g84/scene_clip/c5b84814-a5bf-41a3-b686-e59db99abbee.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=maquina%2F20261106%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261106T112914Z&X-Amz-Expires=21600&X-Amz-Signature=f75db626b4ce7378144b69ebcfe1b9d4a9918c9842d4dfa71b0b65f83ea00dee&X-Amz-SignedHeaders=host&x-id=GetObject",
         "durationSec": 3.709
       },
       {
@@ -134,7 +134,7 @@
             "startSec": 1.917
           }
         ],
-        "clipUrl": "http://localhost:9000/maquina-anuncios-test/ws/cmw27xvi5000122z0cxpgvcxl/scene_clip/338ae51a-e1a4-48f9-afdb-9bd897f018cb.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=maquina%2F20261104%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261104T143532Z&X-Amz-Expires=21600&X-Amz-Signature=ad44f2ada195e8f337b5a7570b50e3fafc6e99755f705748c696f1688d693a05&X-Amz-SignedHeaders=host&x-id=GetObject",
+        "clipUrl": "http://localhost:9000/maquina-anuncios-test/ws/cmw4w52cf000r22xfjoyb8g84/scene_clip/317e0ba9-953f-422e-83ed-f9e93696d66c.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=maquina%2F20261106%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261106T112914Z&X-Amz-Expires=21600&X-Amz-Signature=663ad8338826b224fd00564f81cc49b29fd3a5a1c4d5d479ef31e7d7ebbc0445&X-Amz-SignedHeaders=host&x-id=GetObject",
         "durationSec": 2.5
       },
       {
@@ -175,7 +175,7 @@
             "startSec": 2.314
           }
         ],
-        "clipUrl": "http://localhost:9000/maquina-anuncios-test/ws/cmw27xvi5000122z0cxpgvcxl/scene_clip/eff314f5-b5a3-4179-83ef-5286592283f5.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=maquina%2F20261104%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261104T143532Z&X-Amz-Expires=21600&X-Amz-Signature=3bd0389a0f6d02982fa871e8511733e43ccbfb6f1d622b0a00e19dce1df27b7f&X-Amz-SignedHeaders=host&x-id=GetObject",
+        "clipUrl": "http://localhost:9000/maquina-anuncios-test/ws/cmw4w52cf000r22xfjoyb8g84/scene_clip/666b0f34-6046-4c89-9d64-f3f1cd8ced5f.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=maquina%2F20261106%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261106T112914Z&X-Amz-Expires=21600&X-Amz-Signature=6ec4646032f618ae0ff0a28aec128453dd02077b0c304e98ba2b5fba6f778801&X-Amz-SignedHeaders=host&x-id=GetObject",
         "durationSec": 2.917
       }
     ],
@@ -183,7 +183,7 @@
     "endCard": true,
     "headline": null,
     "language": "en",
-    "renderId": "cmw27y92p004822z0fmvnsk98",
+    "renderId": "cmw4w5hf3005622xfkehu6wnw",
     "templateId": "clean",
     "captionStyle": "word",
     "captionPosition": "bottom"
