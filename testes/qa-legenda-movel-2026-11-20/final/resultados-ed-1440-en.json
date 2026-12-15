@@ -1,0 +1,135 @@
+{
+ "res": [
+  {
+   "passo": "R: manifesto tem camada caption clicavel; sem edicao nada mexido",
+   "ok": true,
+   "nota": "caption centro y=0.760 h=0.100"
+  },
+  {
+   "passo": "clicar/tocar na legenda: seleciona, abre Estilo com cartao Legenda destacado",
+   "ok": true,
+   "nota": "zonasUI=2 grip=1"
+  },
+  {
+   "passo": "clicar no video fora de camadas tira a selecao",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "arrasto vertical: move, grava 1 PUT por gesto, x nao muda",
+   "ok": true,
+   "nota": "PUTs +1; Moved up 21%; durante={\"orig\":1,\"g\":2,\"aviso\":0}; doc={\"id\":\"caption\",\"transform\":{\"x\":0.5,\"scale\":1,\"rotationDeg\":0,\"boxWidth\":1,\"y\":0.5488}"
+  },
+  {
+   "passo": "arrasto perto da posicao original encaixa (snap) e sai do doc",
+   "ok": true,
+   "nota": "chip ok; Original position"
+  },
+  {
+   "passo": "arrasto ate a borda de baixo: SEM limite duro, so avisa (fora da area segura), Baixar liberado",
+   "ok": true,
+   "nota": "y=0.951 aviso=\"The caption is outside the safe area, so Reels or TikTok may cover it. You can still download.\n\nBack in place\""
+  },
+  {
+   "passo": "arrasto ate a borda de cima: sem limite, aviso, Baixar liberado",
+   "ok": true,
+   "nota": "y=0.050 aviso=\"The caption covers the title. You can still download.\n\nBack in place\""
+  },
+  {
+   "passo": "teclado: seta 1%, Shift+seta 5%",
+   "ok": true,
+   "nota": "seta=0.99% shift=5.01%"
+  },
+  {
+   "passo": "botoes Mais alto / Mais baixo: toque = 2%",
+   "ok": true,
+   "nota": "Mais baixo = 1.98%; voltou"
+  },
+  {
+   "passo": "botao segurado anda continuo e vira UM passo no desfazer",
+   "ok": true,
+   "nota": "segurar=19.1%; desfazer 1x volta; refazer ok"
+  },
+  {
+   "passo": "Voltar ao lugar volta a posicao original e desliga o botao",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "cores: texto e palavra falada; mesma cor nas duas fileiras desabilitada",
+   "ok": true,
+   "nota": "doc cor preto+rosa; amarelo bloqueado quando igual; {\"id\":\"caption\",\"style\":{\"color\":\"#111111\",\"highlightColor\":\"#ff5fa2\"}"
+  },
+  {
+   "passo": "sobrepor o titulo so AVISA (warn) e Baixar continua liberado; Voltar ao lugar na faixa",
+   "ok": true,
+   "nota": "aviso=\"The caption covers the title. You can still download.\n\nBack in place\" caption_over_text=true"
+  },
+  {
+   "passo": "Voltar ao lugar pela faixa de aviso (ou cartao) restaura e some o aviso",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "Baixar com legenda movida+cor: exporta (POST export antes do download) e baixa",
+   "ok": false,
+   "nota": "page.waitForEvent: Timeout 90000ms exceeded while waiting for event \"download\" | =========================== logs =========================== | waiting for event \"download\" | ============================================================"
+  },
+  {
+   "passo": "Baixar de novo sem mudar: baixa direto, sem exportar",
+   "ok": false,
+   "nota": "page.waitForEvent: Timeout 60000ms exceeded while waiting for event \"download\" | =========================== logs =========================== | waiting for event \"download\" | ============================================================"
+  },
+  {
+   "passo": "recarregar: posicao, tamanho e cores persistem",
+   "ok": false,
+   "nota": "posicao 0.860 -> 0.760"
+  },
+  {
+   "passo": "voltar tudo ao original restaura posicao e cores (e o doc fica vazio)",
+   "ok": false,
+   "nota": "botao voltar tudo nao existe"
+  },
+  {
+   "passo": "tamanho P/M/G muda a caixa da legenda E SALVA (sem erro de API)",
+   "ok": false,
+   "nota": "BUG: salvar tamanho falha. PUT 400 apos Grande: 1, apos Pequena: 1; banner de erro Grande=1 Pequena=1; ultimo erro=400 PUT /api/v1/creatives/cmwoz5d7i00sk22sjfzcfzi2p/editor {\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid request.\",\"statusCode\":400,\"details\":{\"fields\":[{\"field\":\"doc.layers.0"
+  },
+  {
+   "passo": "B queimada: sem camada caption, sem arrasto; clicar mostra cadeado + info + Ver enquadramento",
+   "ok": true,
+   "nota": "hits=Your video|Headline band|Burned caption|Headline aviso=\"This caption is part of the video, so it can't be moved or changed.\n\nOpen framing\""
+  },
+  {
+   "passo": "B: tentar arrastar a queimada nao muda nada (nenhum PUT)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "B: Ver enquadramento leva pra aba Video; a faixa info some ao trocar de aba",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "B: Baixar liberado e sem export (sem mudanca)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "H headline: sem cartao Legenda, sem camada caption, sem info nova",
+   "ok": true,
+   "nota": "sem cartao de controles; hits=Your video|Headline band|Burned caption|Headline"
+  }
+ ],
+ "erros": [
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+ ]
+}

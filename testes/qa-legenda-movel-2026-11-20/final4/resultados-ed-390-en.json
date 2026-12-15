@@ -1,0 +1,115 @@
+{
+ "res": [
+  {
+   "passo": "R: manifesto tem camada caption clicavel; sem edicao nada mexido",
+   "ok": true,
+   "nota": "caption centro y=0.717 h=0.099"
+  },
+  {
+   "passo": "clicar/tocar na legenda: seleciona, abre Estilo com cartao Legenda destacado",
+   "ok": true,
+   "nota": "zonasUI=2 grip=0"
+  },
+  {
+   "passo": "clicar no video fora de camadas tira a selecao",
+   "ok": false,
+   "nota": "ainda selecionada 1"
+  },
+  {
+   "passo": "celular: sem arrasto (sem alca, hit sem classe move; arrastar com toque nao move)",
+   "ok": true,
+   "nota": "arrasto de toque nao move; sem alca"
+  },
+  {
+   "passo": "botoes Mais alto / Mais baixo: toque = 2%",
+   "ok": true,
+   "nota": "Mais baixo = 1.99%; voltou"
+  },
+  {
+   "passo": "botao segurado anda continuo e vira UM passo no desfazer",
+   "ok": true,
+   "nota": "segurar=19.6%; desfazer 1x volta; refazer ok"
+  },
+  {
+   "passo": "Voltar ao lugar volta a posicao original e desliga o botao",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "sobrepor o titulo so AVISA (warn) e Baixar continua liberado; Voltar ao lugar na faixa",
+   "ok": true,
+   "nota": "aviso=\"The caption covers the title. You can still download.\n\nBack in place\" caption_over_text=true"
+  },
+  {
+   "passo": "Voltar ao lugar pela faixa de aviso (ou cartao) restaura e some o aviso",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "Baixar com legenda movida+cor: exporta (POST export antes do download) e baixa",
+   "ok": true,
+   "nota": "download=QA_1122_FRAME-CINEMA_2_9x16.mp4 seq=POST editor/export > GET cmwrrhnw200p022p6xo0o9irs/download render.captions.edicao={\"cy\":0.819,\"color\":\"#ffe14a\",\"scale\":1.23,\"stroke\":\"#000000\",\"highlight\":\"#ff5fa2\"}"
+  },
+  {
+   "passo": "Baixar de novo sem mudar: baixa direto, sem exportar",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "recarregar: posicao, tamanho e cores persistem",
+   "ok": true,
+   "nota": "Moved down 11%"
+  },
+  {
+   "passo": "voltar tudo ao original restaura posicao e cores (e o doc fica vazio)",
+   "ok": true,
+   "nota": "ok"
+  },
+  {
+   "passo": "cores: texto e palavra falada SALVAM (sem 400); mesma cor nas duas fileiras desabilitada",
+   "ok": true,
+   "nota": "doc cor preto+rosa; amarelo bloqueado quando igual; {\"id\":\"caption\",\"style\":{\"color\":\"#111111\",\"highlightColor\":\"#ff5fa2\"}"
+  },
+  {
+   "passo": "tamanho P/M/G muda a caixa da legenda E SALVA (sem erro de API)",
+   "ok": true,
+   "nota": "P=0.079 M=0.100 G=0.123"
+  },
+  {
+   "passo": "celular: video fixo no topo na aba Estilo (sticky), menor, e botoes >= 48 px",
+   "ok": true,
+   "nota": "{\"top\":0,\"h\":421,\"pos\":\"sticky\",\"vh\":284,\"scroll\":400} botao h=48 swatch=38"
+  },
+  {
+   "passo": "celular: em Textos/Video o video NAO e fixo",
+   "ok": true,
+   "nota": "sem sticky em Textos; Refazer/codigo escondidos; sem rolagem lateral"
+  },
+  {
+   "passo": "B queimada: sem camada caption, sem arrasto; clicar mostra cadeado + info + Ver enquadramento",
+   "ok": true,
+   "nota": "hits=Your video|Headline band|Burned caption|Headline aviso=\"This caption is part of the video, so it can't be moved or changed.\n\nOpen framing\""
+  },
+  {
+   "passo": "B: tentar arrastar a queimada nao muda nada (nenhum PUT)",
+   "ok": true,
+   "nota": "celular: sem arrasto por desenho"
+  },
+  {
+   "passo": "B: Ver enquadramento leva pra aba Video; a faixa info some ao trocar de aba",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "B: Baixar liberado e sem export (sem mudanca)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "H headline: sem cartao Legenda, sem camada caption, sem info nova",
+   "ok": true,
+   "nota": "sem cartao de controles; hits=Your video|Headline band|Burned caption|Headline"
+  }
+ ],
+ "erros": []
+}

@@ -38,6 +38,7 @@ export async function captionBox(bins: Bins, file: string, info: { w: number; h:
   const instantes = ts.filter((_, i) => i % passo === 0);
   if (instantes.length < 2) return null;
   const dens = new Float64Array(h);
+  const densMax = new Float64Array(h);   // maior densidade de letra da linha em UM instante (linha que só aparece às vezes)
   let base: Uint8Array | null = null;
   const mudou = new Uint8Array(w * h);
   const letra = new Uint8Array(w * h);   // pixel que foi letra em algum instante
@@ -47,16 +48,18 @@ export async function captionBox(bins: Bins, file: string, info: { w: number; h:
       '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { allowFail: true });
     if (r.stdout.length < w * h * 3) continue;
     const m = mascaraDeLetra(r.stdout, w, h);
-    for (let y = 0; y < h; y++) { let s = 0; for (let x = 0; x < w; x++) s += m[y * w + x]; dens[y] += s / w; }
+    for (let y = 0; y < h; y++) { let s = 0; for (let x = 0; x < w; x++) s += m[y * w + x]; dens[y] += s / w; if (s / w > densMax[y]) densMax[y] = s / w; }
     if (!base) base = m; else for (let i = 0; i < m.length; i++) if (m[i] !== base[i]) mudou[i] = 1;
     for (let i = 0; i < m.length; i++) letra[i] |= m[i];
     n++;
   }
   if (n < 2) return null;
   const score = new Float64Array(h);
+  const scoreMax = new Float64Array(h);
   for (let y = 0; y < h; y++) {
     let c = 0; for (let x = 0; x < w; x++) c += mudou[y * w + x];
     score[y] = Math.min(dens[y] / n, c / w);
+    scoreMax[y] = Math.min(densMax[y], c / w);
   }
   // suaviza 3 linhas
   const s3 = score.map((_, y) => (score[Math.max(0, y - 1)] + score[y] + score[Math.min(h - 1, y + 1)]) / 3);
@@ -83,14 +86,24 @@ export async function captionBox(bins: Bins, file: string, info: { w: number; h:
   let topo = f.a, fundo = f.b;
   while (topo < fundo && s3[topo] < corte) topo++;
   while (fundo > topo && s3[fundo] < corte) fundo--;
+  const altNucleo = fundo - topo + 1;
+  // 28/11: legenda que muda de altura (2ª linha, linha de destaque em caixa colorida logo abaixo) aparece em poucos
+  // instantes: a média da linha fica abaixo do corte e a faixa saía curta (medida 649-893, texto até 1040; as molduras
+  // tamparam o destaque). A extensão usa o MÁXIMO por instante: segue enquanto houver linha com letra a até 3/4 da altura
+  // do núcleo de distância. O gancho/CTA fixo longe da legenda não entra (buraco maior que a tolerância).
+  const m3 = scoreMax.map((_, y) => (scoreMax[Math.max(0, y - 1)] + scoreMax[y] + scoreMax[Math.min(h - 1, y + 1)]) / 3);
+  let picoMax = 0;
+  for (let y = topo; y <= fundo; y++) picoMax = Math.max(picoMax, m3[y]);
+  const corteMax = 0.4 * picoMax, buracoMax = Math.max(4, Math.round(0.75 * altNucleo));
+  for (let y = fundo + 1, buraco = 0; y < h && buraco <= buracoMax; y++) { if (m3[y] >= corteMax) { fundo = y; buraco = 0; } else buraco++; }
+  for (let y = topo - 1, buraco = 0; y >= 0 && buraco <= buracoMax; y--) { if (m3[y] >= corteMax) { topo = y; buraco = 0; } else buraco++; }
   // extensão em x: pixels de letra que mudaram dentro da faixa (letra de alguma página), p1-p99
   const xs: number[] = [];
   for (let y = topo; y <= fundo; y++) for (let x = 0; x < w; x++) if (mudou[y * w + x] && letra[y * w + x]) xs.push(x);
   if (!xs.length) return null;
   xs.sort((p, q) => p - q);
   const x0 = xs[Math.floor(xs.length * 0.01)], x1 = xs[Math.min(xs.length - 1, Math.ceil(xs.length * 0.99))];
-  const alt = fundo - topo + 1;
-  const pad = Math.round(0.65 * alt);
+  const pad = Math.round(0.65 * altNucleo);
   const x = Math.max(0, x0 - pad), y = Math.max(0, topo - pad);
   return { x, y, w: Math.min(w, x1 + pad + 1) - x, h: Math.min(h, fundo + pad + 1) - y };
 }

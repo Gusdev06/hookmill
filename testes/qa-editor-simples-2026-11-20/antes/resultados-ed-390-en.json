@@ -1,0 +1,100 @@
+{
+ "res": [
+  {
+   "passo": "layout: sem coluna de camadas nem linha do tempo; aparar embaixo do vídeo",
+   "ok": true,
+   "nota": "{\"rail\":false,\"tl\":false,\"viewport\":{\"x\":58,\"y\":190,\"w\":275,\"h\":490,\"vis\":true},\"panel\":{\"x\":16,\"y\":972,\"w\":358,\"h\":216,\"vis\":true},\"trim\":{\"x\":16,\"y\":750,\"w\":358,\"h\":208,\"vis\":true},\"stage\":{\"x\":16,\"y\":105,\"w\":358,\"h\":853,\"vis\":true},\"sw\":390,\"cw\":390}"
+  },
+  {
+   "passo": "painel com 3 abas na ordem certa; abre em Textos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "topo: um botão só de baixar; sem Exportar; sem \"rev N\"",
+   "ok": true,
+   "nota": "Batch / / / Headline / HEADLINE-1 / Saved / Download video"
+  },
+  {
+   "passo": "textos: sem a tabela técnica (cabeçalho, Em, De onde veio)",
+   "ok": true,
+   "nota": "Text / Video / Style / Content / 1 line / Every line is editable. Each line keeps where it came from. / 45 / 60 / Paying every month for apps they forgot about"
+  },
+  {
+   "passo": "clicar num texto na prévia abre Textos com o campo focado",
+   "ok": true,
+   "nota": "hits=Your video|Headline band|Burned caption|Headline foco=headline"
+  },
+  {
+   "passo": "digitar no campo salva sozinho e mostra Saved",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "aba Vídeo: Automático/Mais perto/Mais longe, dica, e o vídeo é selecionado",
+   "ok": true,
+   "nota": "marcado=Automatic; dica=\"With this tab open, drag the video in the preview to move it and scroll to zoom. To cut th\""
+  },
+  {
+   "passo": "Mais longe / Mais perto / Automático gravam o enquadramento",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "celular: aba Vídeo sem reenquadrar na prévia; dica não promete arrastar",
+   "ok": false,
+   "nota": "a dica do celular manda arrastar a prévia, mas arrastar não existe aqui: \"With this tab open, drag the video in the preview to move it and scroll to zoom. To cut the start or the end, use the trim under the video.\""
+  },
+  {
+   "passo": "aviso numa faixa só + conserto num clique (Enquadrar sozinho)",
+   "ok": true,
+   "nota": "aviso=\"The original caption got cut or covered. You can still download it.  Frame it for me\" -> sumiu"
+  },
+  {
+   "passo": "Estilo: cor/formato do template; sem os textos; ajuste fino ao clicar elemento",
+   "ok": true,
+   "nota": "painel=Text / Video / Style / How this panel was built: the controls this template declares / Reset everything to the original"
+  },
+  {
+   "passo": "\"Voltar tudo ao original\" existe e restaura",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "Baixar vídeo: com mudança gera versão nova e baixa quando pronta (1ª vez)",
+   "ok": true,
+   "nota": "download QA_1120_HEADLINE-1_2_9x16.mp4 em 3212 ms; chamadas: POST /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/editor/export ; GET /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/events ; GET /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/editor ; GET /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/events ; GET /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/editor ; GET /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/download"
+  },
+  {
+   "passo": "Baixar vídeo: 2ª mudança na mesma sessão exporta ANTES de baixar (versão nova, não a velha)",
+   "ok": false,
+   "nota": "baixou ANTES de exportar (download na posição 0, export em 1): GET /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/download ; POST /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/editor/export"
+  },
+  {
+   "passo": "Baixar vídeo sem mudança baixa direto, sem exportar",
+   "ok": true,
+   "nota": "GET /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/editor ; GET /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/download ; GET /api/v1/creatives/cmwor2mom015p22gv2zhg2egb/events"
+  },
+  {
+   "passo": "aparar: dá pra alcançar o aparar sem sair do editor (rolagem) e ele funciona",
+   "ok": true,
+   "nota": "inner=844 trimTopAntes=879 depois=318 h=208 botoes=Start here|End here|Use whole video"
+  },
+  {
+   "passo": "número fora da fala: avisa na faixa e dá um jeito de confirmar (sem travar sem saída)",
+   "ok": false,
+   "nota": "campo de texto colapsou com o aviso de número: largura 37px (painel 358px); depois de confirmar 37px"
+  },
+  {
+   "passo": "i18n: nenhuma chave crua nem MISSING_MESSAGE na tela",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "console sem erro de página",
+   "ok": true,
+   "nota": "erros brutos=0"
+  }
+ ],
+ "erros": []
+}

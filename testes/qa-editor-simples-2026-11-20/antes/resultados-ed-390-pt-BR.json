@@ -1,0 +1,100 @@
+{
+ "res": [
+  {
+   "passo": "layout: sem coluna de camadas nem linha do tempo; aparar embaixo do vídeo",
+   "ok": true,
+   "nota": "{\"rail\":false,\"tl\":false,\"viewport\":{\"x\":58,\"y\":190,\"w\":275,\"h\":490,\"vis\":true},\"panel\":{\"x\":16,\"y\":1027,\"w\":358,\"h\":197,\"vis\":true},\"trim\":{\"x\":16,\"y\":750,\"w\":358,\"h\":263,\"vis\":true},\"stage\":{\"x\":16,\"y\":105,\"w\":358,\"h\":908,\"vis\":true},\"sw\":390,\"cw\":390}"
+  },
+  {
+   "passo": "painel com 3 abas na ordem certa; abre em Textos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "topo: um botão só de baixar; sem Exportar; sem \"rev N\"",
+   "ok": true,
+   "nota": "Lote / / / Headline / HEADLINE-2 / Salvo / Baixar vídeo"
+  },
+  {
+   "passo": "textos: sem a tabela técnica (cabeçalho, Em, De onde veio)",
+   "ok": true,
+   "nota": "Textos / Vídeo / Estilo / Conteúdo / 1 linha / Toda linha é editável. Cada uma guarda de onde veio. / 39 / 60 / Find money you forgot you were spending."
+  },
+  {
+   "passo": "clicar num texto na prévia abre Textos com o campo focado",
+   "ok": false,
+   "nota": "não abriu Textos; hits=Seu vídeo|Faixa da headline|Legenda queimada|Headline"
+  },
+  {
+   "passo": "digitar no campo salva sozinho e mostra Salvo",
+   "ok": false,
+   "nota": "locator.fill: Timeout 25000ms exceeded. | Call log: | \u001b[2m  - waiting for locator('[data-text-layer]').first()\u001b[22m | "
+  },
+  {
+   "passo": "aba Vídeo: Automático/Mais perto/Mais longe, dica, e o vídeo é selecionado",
+   "ok": true,
+   "nota": "marcado=Automático; dica=\"Com esta aba aberta, arraste o vídeo na prévia pra mover e role pra dar zoom. Pra cortar o\""
+  },
+  {
+   "passo": "Mais longe / Mais perto / Automático gravam o enquadramento",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "celular: aba Vídeo sem reenquadrar na prévia; dica não promete arrastar",
+   "ok": false,
+   "nota": "a dica do celular manda arrastar a prévia, mas arrastar não existe aqui: \"Com esta aba aberta, arraste o vídeo na prévia pra mover e role pra dar zoom. Pra cortar o começo ou o fim, use o aparar embaixo do vídeo.\""
+  },
+  {
+   "passo": "aviso numa faixa só + conserto num clique (Enquadrar sozinho)",
+   "ok": true,
+   "nota": "aviso=\"A legenda original ficou cortada ou coberta. Dá pra baixar assim mesmo.  Enquadrar sozinho\" -> sumiu"
+  },
+  {
+   "passo": "Estilo: cor/formato do template; sem os textos; ajuste fino ao clicar elemento",
+   "ok": true,
+   "nota": "painel=Textos / Vídeo / Estilo / Como este painel foi montado: os controles que este template declara"
+  },
+  {
+   "passo": "\"Voltar tudo ao original\" existe e restaura",
+   "ok": false,
+   "nota": "botão não aparece"
+  },
+  {
+   "passo": "Baixar vídeo: com mudança gera versão nova e baixa quando pronta (1ª vez)",
+   "ok": false,
+   "nota": "não houve download. chamadas: GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; POST /api/v1/creatives/cmwordec501ix22gvuguk021g/editor/export ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events ; GET /api/v1/creatives/cmwordec501ix22gvuguk021g/events"
+  },
+  {
+   "passo": "Baixar vídeo: 2ª mudança na mesma sessão exporta ANTES de baixar (versão nova, não a velha)",
+   "ok": false,
+   "nota": "locator.fill: Timeout 25000ms exceeded. | Call log: | \u001b[2m  - waiting for locator('[data-text-layer]').first()\u001b[22m | \u001b[2m    - locator resolved to <input disabled class=\"inp\" value=\"QA muda um\" aria-label=\"Headline\" data-text-layer=\"headline\"/>\u001b[22m"
+  },
+  {
+   "passo": "Baixar vídeo sem mudança baixa direto, sem exportar",
+   "ok": false,
+   "nota": "locator.click: Timeout 25000ms exceeded. | Call log: | \u001b[2m  - waiting for getByRole('button', { name: 'Baixar vídeo' })\u001b[22m | "
+  },
+  {
+   "passo": "aparar: dá pra alcançar o aparar sem sair do editor (rolagem) e ele funciona",
+   "ok": true,
+   "nota": "inner=844 trimTopAntes=873 depois=291 h=263 botoes=Começar aqui|Terminar aqui|Usar o vídeo inteiro"
+  },
+  {
+   "passo": "número fora da fala: avisa na faixa e dá um jeito de confirmar (sem travar sem saída)",
+   "ok": false,
+   "nota": "locator.fill: Timeout 25000ms exceeded. | Call log: | \u001b[2m  - waiting for locator('[data-text-layer]').first()\u001b[22m | \u001b[2m    - locator resolved to <input disabled class=\"inp\" value=\"QA muda um\" aria-label=\"Headline\" data-text-layer=\"headline\"/>\u001b[22m"
+  },
+  {
+   "passo": "i18n: nenhuma chave crua nem MISSING_MESSAGE na tela",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "console sem erro de página",
+   "ok": true,
+   "nota": "erros brutos=0"
+  }
+ ],
+ "erros": []
+}

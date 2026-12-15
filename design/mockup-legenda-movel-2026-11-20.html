@@ -1,0 +1,513 @@
+<title>HookMill Legenda Móvel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: barra de protótipo no topo, uma tela do editor simples (computador escalado ou celular 390) e notas de decisão embaixo.
+   Tokens = os do app real (globals.css do web): tema claro creme, palco escuro pro vídeo, verde-limão só na marca. */
+:root{
+  --bg:#eeeeea; --card:#fdfdfb; --card-2:#f3f4f0; --field:#ffffff;
+  --line:#dcddd7; --line-soft:#e4e5e0; --line-strong:#cfd1cb; --control:#b9bcb5;
+  --fg:#15171a; --fg-2:#3b4047; --fg-3:#5a6068;
+  --brand:#c8f03c; --brand-hover:#bde52f; --brand-ink:#3e5200; --brand-soft:#f0f8d2; --brand-edge:#a9cc2a;
+  --ink:#16181b; --ink-2:#202328; --ink-3:#2a2e33; --ink-line:#2e3238; --ink-fg:#f2f3ee; --ink-fg-2:#c5cad0; --ink-fg-3:#9aa1a9;
+  --ok:#0b6b43; --ok-dot:#1c9a5e;
+  --warn-bg:#fbf0d3; --warn:#7a5000; --warn-edge:#e9c76b; --warn-dot:#d39b12;
+  --info-bg:#e6ebfc; --info:#2b4bc8; --info-edge:#c3cef6; --sel:#4f6bff;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+
+/* ---------- barra do protótipo (não faz parte do app) ---------- */
+.proto{max-width:1440px;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;
+  padding:12px 14px;background:var(--ink);color:var(--ink-fg);border-radius:14px}
+.proto h1{font-size:14px;margin:0;font-weight:600;letter-spacing:-.01em}
+.proto .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.proto .lbl{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-fg-3)}
+.pb{border:1px solid var(--ink-line);background:var(--ink-2);color:var(--ink-fg-2);border-radius:8px;padding:5px 10px;font-size:12.5px}
+.pb:hover{background:var(--ink-3)}
+.pb[aria-pressed="true"]{background:var(--brand);color:#17210a;border-color:var(--brand);font-weight:600}
+.proto .sp{flex:1}
+
+/* ---------- moldura da tela ---------- */
+#stagewrap{max-width:1440px;margin:0 auto;display:flex;justify-content:center}
+#scalebox{position:relative}
+#frame{transform-origin:top left}
+.shell{width:1440px;height:900px;background:var(--bg);overflow:hidden;border:1px solid var(--line);border-radius:12px;position:relative}
+.shell.phone{width:410px;height:800px;border:10px solid #16181b;border-radius:38px}
+
+/* ---------- app (espelha o editor simples) ---------- */
+.app{container-type:inline-size;width:100%;height:100%;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line-soft);flex:none}
+.logo{width:22px;height:22px;border-radius:6px;background:var(--ink);display:grid;place-items:center}
+.logo i{width:9px;height:9px;background:var(--brand);border-radius:2px;display:block}
+.crumb{color:var(--fg-3);display:flex;gap:6px;align-items:center;min-width:0}
+.crumb b{color:var(--fg);font-weight:600;white-space:nowrap}
+.code{font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:5px;border:1px solid var(--line);background:var(--card-2);color:var(--fg-2)}
+.top .sp{flex:1}
+.saved{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--fg-3)}
+.saved i{width:7px;height:7px;border-radius:50%;background:var(--ok-dot)}
+.saved.busy i{background:var(--warn-dot)}
+.tbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--fg)}
+.tbtn:disabled{color:var(--control);cursor:default}
+.tbtn svg{width:15px;height:15px}
+.dl{background:var(--brand);border:1px solid var(--brand-edge);color:#17210a;font-weight:600;border-radius:10px;padding:8px 13px;white-space:nowrap}
+.dl:hover{background:var(--brand-hover)}
+
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;padding:12px 16px 16px;overflow:hidden}
+.left{display:flex;flex-direction:column;gap:12px;min-width:0}
+.right{display:flex;flex-direction:column;gap:12px;min-width:0;overflow:auto}
+
+/* palco do vídeo */
+.stage{background:var(--ink);color:var(--ink-fg);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;flex:none}
+.stage .name{font-size:12.5px;color:var(--ink-fg)}
+.vidwrap{display:flex;justify-content:center}
+.vid{--vh:540px;position:relative;height:var(--vh);aspect-ratio:9/16;border-radius:10px;overflow:hidden;container-type:inline-size;
+  background:linear-gradient(180deg,#c49872 0%,#a77d58 28%,#8a6244 62%,#5a3d2a 100%);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.vid svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.ctr{display:flex;gap:10px;align-items:center}
+.ctr .ib{width:34px;height:34px;border-radius:9px;border:1px solid var(--ink-line);background:var(--ink-2);color:var(--ink-fg);display:grid;place-items:center;flex:none}
+.ctr .ib svg{width:15px;height:15px}
+.scrub{flex:1;height:4px;background:var(--ink-3);border-radius:2px;position:relative}
+.scrub i{position:absolute;left:0;top:0;bottom:0;width:6%;background:var(--ink-fg-2);border-radius:2px}
+.time{font-family:var(--mono);font-size:12px;color:var(--ink-fg-2);font-variant-numeric:tabular-nums}
+
+/* camadas dentro do vídeo (posições em % do quadro) */
+.headline{position:absolute;left:0;right:0;top:12%;height:15%;background:rgba(48,32,22,.9);display:grid;place-items:center;padding:0 12%;
+  color:#fff;font-weight:800;font-size:5.6cqw;line-height:1.12;text-align:center;text-transform:uppercase;letter-spacing:.01em;cursor:pointer}
+.sel-box{outline:1.5px solid var(--sel);outline-offset:-1.5px}
+.tagchip{position:absolute;font-family:var(--mono);font-size:10px;line-height:1;padding:3px 6px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.tagchip.blue{background:var(--sel);color:#fff}
+.tagchip.warn{background:var(--warn-dot);color:#1d1300}
+.tagchip.dark{background:rgba(22,24,27,.92);color:var(--ink-fg);border:1px solid rgba(255,255,255,.18)}
+.zone{position:absolute;left:0;right:0;pointer-events:none;display:none;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.13) 0 6px,rgba(255,255,255,.03) 6px 12px)}
+.zone span{position:absolute;right:6px;font-family:var(--mono);font-size:9.5px;color:rgba(255,255,255,.85)}
+.zone.t{top:0;height:10%;border-bottom:1px dashed rgba(255,255,255,.5)} .zone.t span{bottom:4px}
+.zone.b{top:82%;bottom:0;border-top:1px dashed rgba(255,255,255,.5)} .zone.b span{top:4px}
+.vid.showzones .zone{display:block}
+.guide{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.75);display:none;pointer-events:none}
+.vid.dragging .guide{display:block}
+.zoneout{position:absolute;left:0;right:0;border:1.5px dashed var(--warn-dot);background:rgba(211,155,18,.16);pointer-events:none;display:none}
+
+/* a legenda do HookMill (karaokê) */
+.cap{position:absolute;left:8%;width:84%;text-align:center;transform:translateY(-50%);font-weight:800;line-height:1.16;
+  font-size:var(--cs,7cqw);color:var(--txt,#fff);-webkit-text-stroke:.16em var(--stk,#000);paint-order:stroke fill;
+  padding:.18em .25em;border-radius:4px;cursor:pointer;touch-action:none}
+.cap .w.on{color:var(--hl,#ffe14a)}
+.cap.can-drag{cursor:grab}
+.vid.dragging .cap{cursor:grabbing}
+.cap.hovered:not(.is-sel){outline:1px dashed rgba(255,255,255,.7)}
+.cap.is-sel{outline:1.5px solid var(--sel)}
+.cap.is-warn{outline:1.5px solid var(--warn-dot)}
+.grip{position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:22px;height:32px;border-radius:7px;background:var(--sel);color:#fff;display:none;place-items:center;
+  -webkit-text-stroke:0;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.grip svg{width:12px;height:16px}
+.cap.is-sel.can-drag .grip{display:grid}
+/* legenda original queimada (pixels do vídeo) */
+.burned{position:absolute;left:6%;right:6%;top:73%;height:8%;display:grid;place-items:center;text-align:center;color:#fff;font-weight:700;
+  font-size:4.6cqw;line-height:1.15;-webkit-text-stroke:.12em #000;paint-order:stroke fill;cursor:not-allowed}
+.burned.hov{outline:1px dashed rgba(255,255,255,.7)}
+.burned.is-sel{outline:1.5px dashed var(--sel)}
+
+/* faixa de aviso (a mesma do editor real) */
+.strip{display:flex;gap:10px;align-items:center;justify-content:space-between;border-radius:10px;padding:9px 12px;font-size:13px;border:1px solid}
+.strip.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-edge)}
+.strip.info{background:var(--info-bg);color:var(--info);border-color:var(--info-edge)}
+.strip button{background:#fff;border:1px solid rgba(0,0,0,.18);border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:500;color:var(--fg);white-space:nowrap}
+.strip[hidden]{display:none}
+
+/* aparar (resumido) */
+.trim{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:12px 16px;display:grid;gap:8px}
+.trim .h{display:flex;justify-content:space-between;font-size:13px}
+.trim .h span{color:var(--fg-3)}
+.bar{height:14px;background:#e4efc6;border-radius:3px;position:relative}
+.bar i{position:absolute;left:6%;top:-1px;bottom:-1px;width:2px;background:#ec4899}
+
+/* painel */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--card-2);flex:none}
+.tabs button{border:0;background:transparent;border-radius:9px;padding:8px 10px;color:var(--fg-3);font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--fg);font-weight:600;box-shadow:0 0 0 1px var(--line-soft)}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:16px;display:grid;gap:12px;flex:none}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h2{margin:0;font-size:14px;font-weight:600}
+.card .sub{color:var(--fg-3);font-size:12.5px}
+.card.hi{border-color:var(--sel);box-shadow:0 0 0 3px rgba(79,107,255,.12)}
+.field{display:grid;gap:7px}
+.fl{font-size:12px;color:var(--fg-3);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fl em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--fg-2)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line-strong);background:var(--field);border-radius:10px;padding:9px 12px;display:inline-flex;gap:7px;align-items:center;justify-content:center;font-weight:500;min-height:40px}
+.btn:hover:not(:disabled){background:var(--card-2)}
+.btn:disabled{color:var(--control);cursor:default;background:var(--card-2)}
+.btn svg{width:15px;height:15px}
+.btn.big{flex:1;min-height:48px;font-size:14.5px}
+.btn.ghost{border-color:transparent;background:transparent;text-decoration:underline;color:var(--fg-3);padding-inline:6px;min-height:40px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card-2)}
+.seg button{border:0;background:transparent;border-radius:8px;padding:8px;min-height:38px;color:var(--fg-3);font-weight:500}
+.seg button[aria-checked="true"]{background:var(--field);color:var(--fg);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);position:relative;padding:0}
+.sw button[aria-checked="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--fg)}
+.sw button:disabled{opacity:.28;cursor:not-allowed}
+.sw button:disabled::after{content:"";position:absolute;left:6px;right:6px;top:50%;border-top:2px solid var(--fg);transform:rotate(-40deg)}
+.note{font-size:12px;color:var(--fg-3)}
+.lockcard{display:flex;gap:10px;align-items:flex-start;color:var(--fg-2)}
+.lockcard svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--fg-3)}
+.input{width:100%;border:1px solid var(--sel);background:#e4e9fc;border-radius:10px;padding:9px 10px;font:inherit}
+.count{font-family:var(--mono);font-size:10.5px;color:var(--fg-3)}
+.opt{border:1px solid var(--line);border-radius:12px;background:var(--field);padding:10px 12px;text-align:left;display:grid;gap:2px}
+.opt b{font-weight:600} .opt small{color:var(--fg-3);font-size:12px}
+.opt[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reset{background:none;border:0;padding:2px 4px;text-decoration:underline;color:var(--fg-3);font-size:12.5px;align-self:flex-start}
+details.dd{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:12px 16px;font-size:13px}
+
+/* celular: uma coluna, vídeo fixo no topo enquanto mexe na legenda */
+@container (max-width:760px){
+  .top{padding:10px 12px;gap:8px}
+  .crumb .hide-s,.top .redo{display:none}
+  .cols{overflow-y:auto;padding:0 12px 24px;position:relative;gap:0}
+  .cols>*{flex:none}
+  .cols{display:flex;flex-direction:column}
+  .left,.right{display:contents}
+  .trim{order:10}
+  .stage{position:sticky;top:0;z-index:5;margin-top:10px;margin-bottom:10px;padding:10px;gap:8px}
+  .stage .name{display:none}
+  .vid{--vh:400px}
+  .vid.compact{--vh:270px}
+  .tabs{margin-bottom:10px}
+  .card,.reset,details.dd{margin-bottom:10px}
+  .trim{margin-top:0}
+  .dl{padding:8px 10px}
+  .strip{flex-wrap:wrap}
+}
+/* notas de decisão */
+.notes{max-width:1100px;margin:28px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.notes section{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px;min-width:0}
+.notes h3{margin:0 0 8px;font-size:13px;font-weight:600}
+.notes ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13px;color:var(--fg-2)}
+.notes b{color:var(--fg)}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="proto" role="group" aria-label="Controles do protótipo">
+  <h1>Legenda móvel · protótipo</h1>
+  <div class="grp"><span class="lbl">Tela</span>
+    <button class="pb" id="dev-desktop" aria-pressed="true">Computador 1440</button>
+    <button class="pb" id="dev-phone" aria-pressed="false">Celular 390</button></div>
+  <div class="grp"><span class="lbl">Peça</span>
+    <button class="pb" id="pc-A" aria-pressed="true">Com legenda do HookMill</button>
+    <button class="pb" id="pc-B" aria-pressed="false">Com legenda original</button></div>
+  <div class="grp" id="states"><span class="lbl">Ir para</span>
+    <button class="pb" data-go="sel">Legenda selecionada</button>
+    <button class="pb" data-go="drag">Arrastando</button>
+    <button class="pb" data-go="limit">No limite</button>
+    <button class="pb" data-go="face">Em cima do rosto</button>
+    <button class="pb" data-go="title">Em cima do título</button>
+    <button class="pb" data-go="burned">Legenda original clicada</button></div>
+</div>
+
+<div id="stagewrap"><div id="scalebox"><div id="frame"></div></div></div>
+
+<div class="notes">
+  <section><h3>O que muda no editor</h3>
+    <ul>
+      <li>Quando o HookMill troca a legenda, ela passa a ser <b>uma camada que se clica</b>. Antes só aparecia no vídeo.</li>
+      <li>Clicar na legenda abre a aba <b>Estilo</b> com o cartão Legenda: posição, tamanho e duas cores.</li>
+      <li>Só sobe e desce. Nunca anda pro lado.</li>
+      <li>Na peça com legenda original nada muda: ela continua travada, e agora explica o porquê ao ser clicada.</li>
+    </ul></section>
+  <section><h3>Regras de posição</h3>
+    <ul>
+      <li>Área segura: a caixa da legenda fica entre <b>10% e 82%</b> da altura. Fora disso o Reels e o TikTok cobrem com os botões deles.</li>
+      <li>Ao chegar na borda a legenda para e mostra “Limite”.</li>
+      <li>Perto da posição original ela encaixa e mostra “Posição original”.</li>
+      <li>Em cima do rosto ou do título: <b>só avisa</b>, nunca bloqueia o Baixar vídeo.</li>
+    </ul></section>
+  <section><h3>Celular</h3>
+    <ul>
+      <li>Sem arrastar. Botões grandes <b>Mais alto</b> e <b>Mais baixo</b> (toque anda 2%, segurar anda contínuo).</li>
+      <li>Na aba Estilo o vídeo fica fixo no topo e menor, pra ver o efeito enquanto aperta.</li>
+      <li>No computador os mesmos botões existem, além do arrastar e das setas do teclado.</li>
+    </ul></section>
+  <section><h3>Pra o Gusta decidir</h3>
+    <ul>
+      <li>A borda da área segura é <b>limite duro</b> (a legenda não passa) ou só aviso como rosto e título? Está duro.</li>
+      <li>Tamanho em 3 passos (Pequena, Média, Grande) em vez de campo numérico. Está em 3 passos.</li>
+      <li>Fonte e contorno ficam fixos. O contorno inverte sozinho com a cor do texto pra sempre dar pra ler.</li>
+    </ul></section>
+</div>
+
+<script>
+(function(){
+  const DEF=70, TOP=10, BOT=82, FACE=[38,60], TITLE=[12,27];
+  const SIZES={p:5.6,m:7,g:8.6};
+  const TXT=[['Branco','#ffffff'],['Amarelo','#ffe14a'],['Verde-limão','#c8f03c'],['Preto','#111111']];
+  const HL=[['Amarelo','#ffe14a'],['Verde','#3ddc84'],['Rosa','#ff5fa2'],['Azul','#4aa8ff'],['Branco','#ffffff']];
+  const S={device:'desktop',piece:'A',tab:'estilo',sel:null,y:DEF,size:'m',txt:'#ffffff',hl:'#ffe14a',drag:false,clampTag:null,snapTag:false,burnNote:false,hover:null,force:false,headline:'Find money you forgot you were spending'};
+  let hist=[snap()],hi=0;
+  function snap(){return JSON.stringify({y:S.y,size:S.size,txt:S.txt,hl:S.hl})}
+  function commit(){const s=snap(); if(s===hist[hi])return; hist=hist.slice(0,hi+1); hist.push(s); hi=hist.length-1; flashSaved()}
+  function restore(){const o=JSON.parse(hist[hi]);Object.assign(S,o);render()}
+  let st; function flashSaved(){S.busy=true;render();clearTimeout(st);st=setTimeout(()=>{S.busy=false;render()},700)}
+
+  const I={
+    up:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>',
+    down:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>',
+    lock:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>',
+    undo:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 2.5 6.5 6 10"/><path d="M3 6.5h6a4 4 0 0 1 0 8H7"/></svg>',
+    redo:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l3.5 3.5L10 10"/><path d="M13 6.5H7a4 4 0 0 0 0 8h2"/></svg>',
+    play:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3v10l8-5z"/></svg>',
+    mute:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2.5L9 3v10L5.5 10H3z"/><path d="m11.5 6 3 4m0-4-3 4"/></svg>',
+    grip:'<svg viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v12M2.5 5 6 1.5 9.5 5M2.5 11 6 14.5 9.5 11"/></svg>'
+  };
+
+  const frame=document.getElementById('frame'), wrap=document.getElementById('stagewrap'), box=document.getElementById('scalebox');
+  const isPhone=()=>S.device==='phone';
+
+  function scene(){return `<svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0b693"/><stop offset="1" stop-color="#c6926b"/></linearGradient></defs>
+    <path d="M0 160V128c8-14 22-20 33-23l24 0c12 3 28 9 33 23v32z" fill="#2c2a2e"/>
+    <rect x="38" y="84" width="14" height="22" rx="5" fill="#b98760"/>
+    <ellipse cx="45" cy="72" rx="15" ry="19" fill="url(#sk)"/>
+    <path d="M29 68c0-14 7-20 16-20s16 6 16 20c-4-7-9-10-16-10s-12 3-16 10z" fill="#3a2a20"/>
+    <circle cx="39.5" cy="72" r="1.3" fill="#2a1d15"/><circle cx="50.5" cy="72" r="1.3" fill="#2a1d15"/>
+    <path d="M41 82q4 3 8 0" stroke="#8c5a43" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>`}
+
+  function capHTML(){
+    const sz=SIZES[S.size];
+    const lum=(h)=>{const n=parseInt(h.slice(1),16);return ((n>>16&255)*.3+(n>>8&255)*.59+(n&255)*.11)};
+    const stk=lum(S.txt)<90?'#ffffff':'#000000';
+    const sel=S.sel==='caption', can=!isPhone();
+    return `<div class="cap ${sel?'is-sel':''} ${can?'can-drag':''} ${S.warn?'is-warn':''} ${S.hover==='cap'&&!sel?'hovered':''}" id="cap" tabindex="0" role="button"
+      aria-label="Legenda do HookMill. Toque pra editar." style="top:${S.y}%;--cs:${sz}cqw;--txt:${S.txt};--hl:${S.hl};--stk:${stk}">
+      <span class="w">money you</span> <span class="w on">forgot</span> <span class="w">you were spending</span><span class="grip">${I.grip}</span></div>`;
+  }
+
+  function overlaps(){
+    if(S.piece!=='A')return{face:false,title:false};
+    const cap=document.getElementById('cap'),vid=document.getElementById('vid');
+    let h=9; if(cap&&vid){h=cap.getBoundingClientRect().height/vid.getBoundingClientRect().height*100}
+    const a=S.y-h/2,b=S.y+h/2;
+    const ov=(r)=>Math.max(0,Math.min(b,r[1])-Math.max(a,r[0]))/h>.15;
+    return{face:ov(FACE),title:ov(TITLE),h};
+  }
+  function limits(h){return[TOP+h/2,BOT-h/2]}
+
+  function render(){
+    const ph=isPhone(), A=S.piece==='A';
+    const compact=ph&&S.tab==='estilo';
+    // aviso (depende de onde a legenda está depois de soltar)
+    S.warn=null;
+    let ov={face:false,title:false};
+    if(A&&!S.drag){ov=measure()}
+    if(ov.face&&ov.title)S.warn='ambos'; else if(ov.face)S.warn='rosto'; else if(ov.title)S.warn='título';
+    const showZones=A&&(S.sel==='caption'||S.drag);
+    const warnTxt={rosto:'A legenda está em cima do rosto. Dá pra baixar assim mesmo.',título:'A legenda está em cima do título. Dá pra baixar assim mesmo.',ambos:'A legenda está em cima do rosto e do título. Dá pra baixar assim mesmo.'};
+
+    frame.innerHTML=`<div class="shell ${ph?'phone':''}"><div class="app" id="app">
+      <div class="top">
+        <div class="logo"><i></i></div>
+        <div class="crumb"><span class="hide-s">Lote</span><span class="hide-s">/</span><b>Headline</b><span class="code hide-s">HEADLINE-2</span></div>
+        <div class="sp"></div>
+        <div class="saved ${S.busy?'busy':''}"><i></i>${S.busy?'Salvando':'Salvo'}</div>
+        <button class="tbtn" id="undo" aria-label="Desfazer" ${hi===0?'disabled':''}>${I.undo}</button>
+        <button class="tbtn redo" id="redo" aria-label="Refazer" ${hi>=hist.length-1?'disabled':''}>${I.redo}</button>
+        <button class="dl">Baixar vídeo</button>
+      </div>
+      <div class="cols">
+        <div class="left">
+          <div class="stage">
+            <div class="name">Headline</div>
+            <div class="vidwrap"><div class="vid ${compact?'compact':''} ${showZones?'showzones':''} ${S.drag?'dragging':''}" id="vid">
+              ${scene()}
+              <div class="zone t"><span>interface do app</span></div><div class="zone b"><span>interface do app</span></div>
+              <div class="headline ${S.sel==='headline'?'sel-box':''}" id="hl">${esc(S.headline)}
+                ${S.sel==='headline'?'<span class="tagchip blue" style="left:4%;top:-14px">Headline</span>':''}</div>
+              ${A?'':`<div class="burned ${S.sel==='burned'?'is-sel':''} ${S.hover==='burn'?'hov':''}" id="burned">this one app finds the money<br>you forgot you were spending
+                ${(S.hover==='burn'||S.sel==='burned')?`<span class="tagchip dark" style="left:0;top:-15px;display:flex;gap:4px;align-items:center">${I.lock.replace('<svg','<svg width="10" height="10"')}Legenda do vídeo</span>`:''}</div>`}
+              ${A?capHTML():''}
+              <div class="zoneout" id="zface" style="top:${FACE[0]}%;height:${FACE[1]-FACE[0]}%;left:30%;right:30%;display:${ov.face?'block':'none'}"><span class="tagchip warn" style="left:50%;top:-1px;transform:translateX(-50%)">rosto</span></div>
+              <div class="zoneout" id="ztitle" style="top:${TITLE[0]}%;height:${TITLE[1]-TITLE[0]}%;display:${ov.title?'block':'none'}"><span class="tagchip warn" style="right:6px;top:4px">título</span></div>
+              <div class="guide" id="guide" style="top:${DEF}%"><span class="tagchip dark" style="left:6px;top:4px">Posição original</span></div>
+            </div></div>
+            <div class="ctr"><button class="ib" aria-label="Tocar">${I.play}</button><div class="scrub"><i></i></div><span class="time">0:01.0 / 0:20.0</span><button class="ib" aria-label="Som">${I.mute}</button></div>
+            <div class="strip ${stripKind()}" id="strip" role="status" ${stripKind()?'':'hidden'}>${stripBody(warnTxt)}</div>
+          </div>
+          <div class="trim"><div class="h"><b>Aparar</b><span>início e fim do seu vídeo</span></div><div class="bar"><i></i></div></div>
+        </div>
+        <div class="right">
+          <div class="tabs" role="tablist">${['textos|Textos','video|Vídeo','estilo|Estilo'].map(t=>{const[k,l]=t.split('|');return `<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`}).join('')}</div>
+          ${panel()}
+        </div>
+      </div></div></div>`;
+    fit();
+    wire();
+  }
+  function stripKind(){ if(S.burnNote&&S.piece==='B')return 'info'; return S.warn?'warn':'' }
+  function stripBody(w){
+    if(stripKind()==='info')return `<span>Essa legenda já vem dentro do vídeo, então não dá pra mover nem mudar.</span><button data-act="goVideo">Ver enquadramento</button>`;
+    if(S.warn)return `<span>${w[S.warn]}</span><button data-act="home">Voltar ao lugar</button>`;
+    return '';
+  }
+  function measure(){
+    const cap=document.getElementById('cap'),vid=document.getElementById('vid');
+    let h=capH();
+    const a=S.y-h/2,b=S.y+h/2;
+    const ov=(r)=>Math.max(0,Math.min(b,r[1])-Math.max(a,r[0]))/h>.15;
+    return{face:ov(FACE),title:ov(TITLE)};
+  }
+  // altura da legenda em % do quadro (aproximação estável: 2 linhas)
+  function capH(){const sz=SIZES[S.size];const lines=Math.max(2,Math.ceil(34*0.55*sz/76));return (lines*1.16+.36)*sz*9/16}
+  function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+
+  function panel(){
+    if(S.tab==='textos')return `<div class="card"><header><h2>Conteúdo</h2><span class="sub">1 linha</span></header>
+      <div class="sub">Toda linha é editável.</div>
+      <input class="input" id="hin" value="${esc(S.headline)}" aria-label="Texto do título"><span class="count">${S.headline.length} / 60</span></div>
+      <details class="dd"><summary>Estilo do texto selecionado (fonte, cor, tamanho)</summary></details>`;
+    if(S.tab==='video')return `<div class="card"><header><h2>Enquadramento</h2></header>
+      <div class="grid2"><button class="opt" aria-pressed="true"><b>Automático</b><small>Rosto e legenda à vista</small></button>
+      <button class="opt" aria-pressed="false"><b>Mais perto</b><small>Foco no rosto</small></button>
+      <button class="opt" aria-pressed="false"><b>Mais longe</b><small>Mostra o vídeo inteiro</small></button>
+      <button class="opt" aria-pressed="false"><b>Livre</b><small>Do jeito que você arrastou</small></button></div>
+      <div class="note">${isPhone()?'Use o ajuste fino pra mover e dar zoom.':'Arraste o vídeo na prévia pra mover e role pra dar zoom.'}</div></div>`;
+    // estilo
+    if(S.piece==='B')return `<div class="card"><header><h2>Legenda</h2></header>
+      <div class="lockcard">${I.lock}<div>Esta peça usa a legenda original do vídeo. Ela faz parte da imagem e não dá pra mover nem mudar.</div></div></div>
+      <button class="reset" id="resetall">Voltar tudo ao original</button>`;
+    const d=Math.round((S.y-DEF)*10)/10;
+    const pos=Math.abs(d)<0.5?'Posição original':(d<0?`Subiu ${Math.abs(Math.round(d))}%`:`Desceu ${Math.round(d)}%`);
+    return `<div class="card ${S.sel==='caption'?'hi':''}" id="legcard"><header><h2>Legenda</h2><span class="sub">do HookMill</span></header>
+      <div class="sub">${isPhone()?'Use os botões pra mexer na legenda.':'Arraste a legenda na prévia ou use os botões.'}</div>
+      <div class="field"><div class="fl"><span>Posição</span><em id="posread">${pos}</em></div>
+        <div class="row"><button class="btn big" data-move="-1">${I.up}Mais alto</button><button class="btn big" data-move="1">${I.down}Mais baixo</button></div>
+        <div class="row"><button class="btn ghost" data-act="home" ${Math.abs(S.y-DEF)<.5?'disabled':''}>Voltar ao lugar</button></div></div>
+      <div class="field"><div class="fl"><span>Tamanho</span></div>
+        <div class="seg" role="radiogroup" aria-label="Tamanho">${[['p','Pequena'],['m','Média'],['g','Grande']].map(([k,l])=>`<button role="radio" aria-checked="${S.size===k}" data-size="${k}">${l}</button>`).join('')}</div></div>
+      <div class="field"><div class="fl"><span>Cor do texto</span></div>
+        <div class="sw" role="radiogroup" aria-label="Cor do texto">${TXT.map(([n,c])=>`<button role="radio" aria-label="${n}" title="${n}" aria-checked="${S.txt===c}" data-txt="${c}" ${S.hl===c?'disabled':''} style="background:${c}"></button>`).join('')}</div></div>
+      <div class="field"><div class="fl"><span>Cor da palavra falada</span></div>
+        <div class="sw" role="radiogroup" aria-label="Cor da palavra falada">${HL.map(([n,c])=>`<button role="radio" aria-label="${n}" title="${n}" aria-checked="${S.hl===c}" data-hl="${c}" ${S.txt===c?'disabled':''} style="background:${c}"></button>`).join('')}</div></div>
+      <div class="note">O contorno muda sozinho pra legenda sempre dar pra ler.</div></div>
+      <button class="reset" id="resetall">Voltar tudo ao original</button>`;
+  }
+
+  /* ---------- eventos ---------- */
+  function clampY(y){const h=capH();const [lo,hi]=limits(h);return Math.min(hi,Math.max(lo,y))}
+  function wire(){
+    const q=(s)=>frame.querySelector(s), qa=(s)=>[...frame.querySelectorAll(s)];
+    q('#undo').onclick=()=>{if(hi>0){hi--;restore()}};
+    q('#redo').onclick=()=>{if(hi<hist.length-1){hi++;restore()}};
+    qa('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.burnNote=false;render()});
+    const vid=q('#vid'),cap=q('#cap'),bur=q('#burned'),hl=q('#hl');
+    if(hl)hl.onclick=(e)=>{e.stopPropagation();S.sel='headline';S.tab='textos';S.burnNote=false;render()};
+    if(bur){
+      bur.onclick=(e)=>{e.stopPropagation();S.sel='burned';S.burnNote=true;render()};
+      bur.onpointerenter=()=>{if(S.hover!=='burn'&&!isPhone()){S.hover='burn';render()}};
+      bur.onpointerleave=()=>{if(S.hover==='burn'){S.hover=null;render()}};
+    }
+    vid.onclick=()=>{if(S.sel){S.sel=null;S.burnNote=false;render()}};
+    if(cap){
+      cap.onclick=(e)=>e.stopPropagation();
+      cap.onpointerenter=()=>{if(!isPhone()&&S.hover!=='cap'&&!S.drag){S.hover='cap';cap.classList.add('hovered')}};
+      cap.onpointerleave=()=>{S.hover=null;cap.classList.remove('hovered')};
+      cap.onkeydown=(e)=>{
+        if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();S.y=clampY(S.y+(e.key==='ArrowUp'?-1:1)*(e.shiftKey?5:1));commit();render();const c=document.getElementById('cap');c&&c.focus()}
+        if(e.key==='Enter'){S.sel='caption';S.tab='estilo';render()}
+      };
+      cap.onpointerdown=(e)=>{
+        e.stopPropagation();
+        const first=S.sel!=='caption'; S.sel='caption'; S.tab='estilo'; S.burnNote=false; S.force=false;
+        if(isPhone()){render();return}
+        const vr=vid.getBoundingClientRect(), y0=S.y, py=e.clientY; let moved=false;
+        S.drag=true; render();
+        const vid2=document.getElementById('vid'), cap2=window;
+        const mv=(ev)=>{
+          const r=vid2.getBoundingClientRect();
+          let y=y0+(ev.clientY-py)/r.height*100; if(Math.abs(ev.clientY-py)>2)moved=true;
+          const [lo,hiL]=limits(capH());
+          S.clampTag=null; S.snapTag=false;
+          if(y<=lo){y=lo;S.clampTag='top'} else if(y>=hiL){y=hiL;S.clampTag='bottom'}
+          else if(Math.abs(y-DEF)<1.4){y=DEF;S.snapTag=true}
+          S.y=y; patchDrag();
+        };
+        const up=()=>{cap2.removeEventListener('pointermove',mv);cap2.removeEventListener('pointerup',up);cap2.removeEventListener('pointercancel',up);
+          S.drag=false;S.clampTag=null;S.snapTag=false;S.y=Math.round(S.y*10)/10;commit();render()};
+        cap2.addEventListener('pointermove',mv);cap2.addEventListener('pointerup',up);cap2.addEventListener('pointercancel',up);
+      };
+    }
+    // botões de mover (toque 2%, segurar anda contínuo)
+    qa('[data-move]').forEach(b=>{
+      let t,iv; const dir=+b.dataset.move;
+      const step=(n)=>{S.sel='caption';S.y=clampY(S.y+dir*n);patchPos()};
+      const stop=()=>{clearTimeout(t);clearInterval(iv);if(b._on){b._on=false;commit();render()}};
+      b.onpointerdown=(e)=>{b._on=true;e.preventDefault();step(2);t=setTimeout(()=>{iv=setInterval(()=>step(.8),50)},380)};
+      b.onpointerup=stop;b.onpointerleave=stop;b.onpointercancel=stop;
+      b.onkeydown=(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();step(2);commit();render()}};
+    });
+    qa('[data-act="home"]').forEach(b=>b.onclick=()=>{S.y=DEF;commit();render()});
+    qa('[data-act="goVideo"]').forEach(b=>b.onclick=()=>{S.tab='video';S.burnNote=false;render()});
+    qa('[data-size]').forEach(b=>b.onclick=()=>{S.size=b.dataset.size;S.y=clampY(S.y);commit();render()});
+    qa('[data-txt]').forEach(b=>b.onclick=()=>{S.txt=b.dataset.txt;commit();render()});
+    qa('[data-hl]').forEach(b=>b.onclick=()=>{S.hl=b.dataset.hl;commit();render()});
+    const ra=q('#resetall'); if(ra)ra.onclick=()=>{S.y=DEF;S.size='m';S.txt='#ffffff';S.hl='#ffe14a';S.sel=null;commit();render()};
+    const hin=q('#hin'); if(hin)hin.oninput=()=>{S.headline=hin.value;const h=document.getElementById('hl');if(h)h.firstChild.nodeValue=S.headline;q('.count').textContent=S.headline.length+' / 60'};
+  }
+  // atualização leve durante o arrasto (não refaz a tela inteira)
+  function patchDrag(){
+    const cap=document.getElementById('cap'); if(cap)cap.style.top=S.y+'%';
+    render0Chips();
+  }
+  function patchPos(){const cap=document.getElementById('cap');if(cap)cap.style.top=S.y+'%';const pr=document.getElementById('posread');
+    if(pr){const d=Math.round((S.y-DEF)*10)/10;pr.textContent=Math.abs(d)<.5?'Posição original':(d<0?`Subiu ${Math.abs(Math.round(d))}%`:`Desceu ${Math.round(d)}%`)}}
+  function render0Chips(){ // re-renderiza só os chips de limite/encaixe
+    const vid=document.getElementById('vid'); if(!vid)return;
+    vid.querySelectorAll('.dyn').forEach(n=>n.remove());
+    if(S.clampTag){vid.insertAdjacentHTML('beforeend',`<span class="tagchip dyn" style="left:50%;transform:translateX(-50%);top:${S.clampTag==='top'?'11%':'79%'};z-index:4;background:#7a5000;color:#fff;border:1px solid #e9c76b">Limite da área segura</span>`)}
+    if(S.snapTag){vid.insertAdjacentHTML('beforeend',`<span class="tagchip blue dyn" style="right:6px;top:calc(${DEF}% + 4px)">Encaixou na posição original</span>`)}
+  }
+
+  /* ---------- tela: escala e troca de aparelho ---------- */
+  function fit(){
+    if(isPhone()){frame.style.transform='none';box.style.width='410px';box.style.height='800px';return}
+    const avail=Math.min(1440,wrap.clientWidth), s=Math.min(1,avail/1440);
+    frame.style.transform=`scale(${s})`; box.style.width=(1440*s)+'px'; box.style.height=(900*s)+'px';
+  }
+  window.addEventListener('resize',fit);
+
+  const $=(id)=>document.getElementById(id);
+  function setDev(d){S.device=d;$('dev-desktop').setAttribute('aria-pressed',d==='desktop');$('dev-phone').setAttribute('aria-pressed',d==='phone');render()}
+  function setPiece(p){S.piece=p;S.sel=null;S.burnNote=false;S.y=DEF;S.drag=false;S.tab=p==='A'?'estilo':'estilo';
+    $('pc-A').setAttribute('aria-pressed',p==='A');$('pc-B').setAttribute('aria-pressed',p==='B');hist=[snap()];hi=0;render()}
+  $('dev-desktop').onclick=()=>setDev('desktop'); $('dev-phone').onclick=()=>setDev('phone');
+  $('pc-A').onclick=()=>setPiece('A'); $('pc-B').onclick=()=>setPiece('B');
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+    const g=b.dataset.go;
+    if(g==='burned'){setPiece('B');S.sel='burned';S.burnNote=true;render();return}
+    if(S.piece!=='A')setPiece('A');
+    S.sel='caption';S.tab='estilo';S.drag=false;S.clampTag=null;S.snapTag=false;S.burnNote=false;
+    if(g==='sel'){S.y=DEF}
+    if(g==='face'){S.y=52}
+    if(g==='title'){S.y=21}
+    if(g==='drag'){S.y=61;S.drag=true}
+    if(g==='limit'){S.drag=true;const[lo]=limits(capH());S.y=lo;S.clampTag='top'}
+    render();
+    if(S.drag){ // mantém a imagem do arrasto até o próximo clique
+      render0Chips();
+      const rel=()=>{S.drag=false;S.clampTag=null;document.removeEventListener('pointerdown',rel,true);render()};
+      setTimeout(()=>document.addEventListener('pointerdown',rel,true),50);
+    }
+  });
+  document.addEventListener('pointerdown',()=>{},{passive:true});
+  render();
+})();
+</script>

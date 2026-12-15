@@ -46,6 +46,25 @@ describe('captionBox', () => {
   it('sem legenda (só texto fixo e fundo liso que muda) = null', async () => {
     expect(await svc.captionBox(semLegenda, instantes, null)).toBeNull();
   });
+  // 28/11: linha de destaque logo abaixo da legenda, presente em 1 de 12 instantes (a média da linha fica abaixo do corte).
+  // Antes a faixa parava na legenda principal e as molduras tampavam o destaque (3 peças de um cliente em 27/11).
+  it('linha que só aparece às vezes logo abaixo entra na faixa; texto fixo longe não entra', async () => {
+    const f = join(dir, 'destaque.mp4');
+    const listras = (w: number, d = 6) => ['-f', 'lavfi', '-i', `color=c=black:s=${w}x40:r=30:d=${d},drawgrid=w=6:h=1000:t=3:c=white`];
+    ff(['-f', 'lavfi', '-i', 'gradients=s=720x1280:r=30:d=6:speed=0.05', ...listras(300), ...listras(300), ...listras(260), ...listras(400),
+      '-filter_complex', [
+        '[0:v]drawbox=x=0:y=880:w=720:h=260:c=black:t=fill[b]',
+        "[b][1:v]overlay=200:900:enable='lt(mod(t,2),1)'[p1]",
+        "[p1][2:v]overlay=150:900:enable='gte(mod(t,2),1)'[p2]",
+        "[p2][3:v]overlay=230:960:enable='between(t,2.6,3.4)'[p3]",              // destaque: só perto de t = 3
+        '[p3][4:v]overlay=160:1200,format=yuv420p[v]',                           // CTA fixo, longe
+      ].join(';'), '-map', '[v]', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '12', f]);
+    const r = await svc.captionBox(f, [0.25, 0.75, 1.25, 1.75, 2.25, 3.0, 3.75, 4.25, 4.75, 5.25, 5.6, 5.9], null);
+    expect(r).not.toBeNull();
+    expect(r!.y).toBeLessThanOrEqual(903);
+    expect(r!.y + r!.h).toBeGreaterThanOrEqual(999);   // o destaque (y 963-999) está dentro
+    expect(r!.y + r!.h).toBeLessThan(1190);             // o CTA fixo (y 1200) não
+  });
   it('menos de 2 instantes = null', async () => {
     expect(await svc.captionBox(comLegenda, [1], null)).toBeNull();
   });

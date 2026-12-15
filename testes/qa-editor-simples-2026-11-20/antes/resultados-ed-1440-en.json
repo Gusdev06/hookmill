@@ -1,0 +1,115 @@
+{
+ "res": [
+  {
+   "passo": "layout: sem coluna de camadas nem linha do tempo; aparar embaixo do vídeo",
+   "ok": true,
+   "nota": "{\"rail\":false,\"tl\":false,\"viewport\":{\"x\":308,\"y\":114,\"w\":371,\"h\":660,\"vis\":true},\"panel\":{\"x\":984,\"y\":73,\"w\":440,\"h\":220,\"vis\":true},\"trim\":{\"x\":16,\"y\":844,\"w\":954,\"h\":204,\"vis\":true},\"stage\":{\"x\":16,\"y\":73,\"w\":954,\"h\":975,\"vis\":true},\"sw\":1440,\"cw\":1440}"
+  },
+  {
+   "passo": "painel com 3 abas na ordem certa; abre em Textos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "topo: um botão só de baixar; sem Exportar; sem \"rev N\"",
+   "ok": true,
+   "nota": "Batch / / / Headline / HEADLINE-1 / Saved / Download video"
+  },
+  {
+   "passo": "textos: sem a tabela técnica (cabeçalho, Em, De onde veio)",
+   "ok": true,
+   "nota": "Text / Video / Style / Content / 1 line / Every line is editable. Each line keeps where it came from. / 45 / 60 / Paying every month for apps they forgot about"
+  },
+  {
+   "passo": "clicar num texto na prévia abre Textos com o campo focado",
+   "ok": true,
+   "nota": "hits=Your video|Headline band|Burned caption|Headline foco=headline"
+  },
+  {
+   "passo": "digitar no campo salva sozinho e mostra Saved",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "aba Vídeo: Automático/Mais perto/Mais longe, dica, e o vídeo é selecionado",
+   "ok": true,
+   "nota": "marcado=Automatic; dica=\"With this tab open, drag the video in the preview to move it and scroll to zoom. To cut th\""
+  },
+  {
+   "passo": "Mais longe / Mais perto / Automático gravam o enquadramento",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "guias: só aparecem ao reenquadrar; seletor de guias não existe mais",
+   "ok": true,
+   "nota": "guias reenquadrando=3 fora=0; viewport=371x660"
+  },
+  {
+   "passo": "arrastar na prévia (aba Vídeo aberta) reenquadra sem duplo clique e marca Livre",
+   "ok": false,
+   "nota": "modo marcado após arrastar: Closer"
+  },
+  {
+   "passo": "rolar na prévia dá zoom (dica promete)",
+   "ok": true,
+   "nota": "zoom 1.35 -> 2.459860380527187"
+  },
+  {
+   "passo": "Esc na aba Vídeo volta pros Textos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "aviso numa faixa só + conserto num clique (Enquadrar sozinho)",
+   "ok": true,
+   "nota": "aviso=\"The original caption got cut or covered. You can still download it.  Frame it for me\" -> sumiu"
+  },
+  {
+   "passo": "Estilo: cor/formato do template; sem os textos; ajuste fino ao clicar elemento",
+   "ok": true,
+   "nota": "painel=Text / Video / Style / How this panel was built: the controls this template declares / Reset everything to the original | fino=1"
+  },
+  {
+   "passo": "\"Voltar tudo ao original\" existe e restaura",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "Baixar vídeo: com mudança gera versão nova e baixa quando pronta (1ª vez)",
+   "ok": true,
+   "nota": "download QA_1120_HEADLINE-1_9x16.mp4 em 3220 ms; chamadas: POST /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/editor/export ; GET /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/events ; GET /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/editor ; GET /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/events ; GET /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/editor ; GET /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/download"
+  },
+  {
+   "passo": "Baixar vídeo: 2ª mudança na mesma sessão exporta ANTES de baixar (versão nova, não a velha)",
+   "ok": false,
+   "nota": "baixou ANTES de exportar (download na posição 0, export em 1): GET /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/download ; POST /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/editor/export"
+  },
+  {
+   "passo": "Baixar vídeo sem mudança baixa direto, sem exportar",
+   "ok": true,
+   "nota": "GET /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/events ; GET /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/editor ; GET /api/v1/creatives/cmwoqu28s00z522gv7vhcwucj/download"
+  },
+  {
+   "passo": "aparar: dá pra alcançar o aparar sem sair do editor (rolagem) e ele funciona",
+   "ok": true,
+   "nota": "inner=900 trimTopAntes=904 depois=656 h=204 botoes=Start here|End here|Use whole video"
+  },
+  {
+   "passo": "número fora da fala: avisa na faixa e dá um jeito de confirmar (sem travar sem saída)",
+   "ok": false,
+   "nota": "campo de texto colapsou com o aviso de número: largura 18px (painel 440px); depois de confirmar 406px"
+  },
+  {
+   "passo": "i18n: nenhuma chave crua nem MISSING_MESSAGE na tela",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "console sem erro de página",
+   "ok": true,
+   "nota": "erros brutos=0"
+  }
+ ],
+ "erros": []
+}

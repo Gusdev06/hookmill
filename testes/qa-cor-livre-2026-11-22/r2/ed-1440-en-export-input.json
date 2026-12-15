@@ -1,0 +1,17 @@
+{
+ "ed": {
+  "color": "#2A9D8F",
+  "stroke": "#000000",
+  "highlight": "#E76F51"
+ },
+ "brand": {
+  "name": "QA Offer A",
+  "color": "#00B050",
+  "accent": "#00B050",
+  "handle": "@qaalfa",
+  "initials": "QA"
+ },
+ "opts": null,
+ "hl": "#0FAE04",
+ "edit_revision": 12
+}

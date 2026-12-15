@@ -1,0 +1,123 @@
+{
+ "res": [
+  {
+   "passo": "R: manifesto tem camada caption clicavel; sem edicao nada mexido",
+   "ok": true,
+   "nota": "caption centro y=0.757 h=0.099"
+  },
+  {
+   "passo": "clicar/tocar na legenda: seleciona, abre Estilo com cartao Legenda destacado",
+   "ok": true,
+   "nota": "zonasUI=2 grip=0"
+  },
+  {
+   "passo": "clicar no video fora de camadas tira a selecao",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "celular: sem arrasto (sem alca, hit sem classe move; arrastar com toque nao move)",
+   "ok": true,
+   "nota": "arrasto de toque nao move; sem alca"
+  },
+  {
+   "passo": "botoes Mais alto / Mais baixo: toque = 2%",
+   "ok": true,
+   "nota": "Mais baixo = 1.99%; voltou"
+  },
+  {
+   "passo": "botao segurado anda continuo e vira UM passo no desfazer",
+   "ok": true,
+   "nota": "segurar=19.1%; desfazer 1x volta; refazer ok"
+  },
+  {
+   "passo": "Voltar ao lugar volta a posicao original e desliga o botao",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "sobrepor o titulo so AVISA (warn) e Baixar continua liberado; Voltar ao lugar na faixa",
+   "ok": true,
+   "nota": "aviso=\"The caption covers the title. You can still download.\n\nBack in place\" caption_over_text=true"
+  },
+  {
+   "passo": "Voltar ao lugar pela faixa de aviso (ou cartao) restaura e some o aviso",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "Baixar com legenda movida+cor: exporta (POST export antes do download) e baixa",
+   "ok": false,
+   "nota": "page.waitForEvent: Timeout 90000ms exceeded while waiting for event \"download\" | =========================== logs =========================== | waiting for event \"download\" | ============================================================"
+  },
+  {
+   "passo": "Baixar de novo sem mudar: baixa direto, sem exportar",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "recarregar: posicao, tamanho e cores persistem",
+   "ok": true,
+   "nota": "Moved down 10%"
+  },
+  {
+   "passo": "voltar tudo ao original restaura posicao e cores (e o doc fica vazio)",
+   "ok": true,
+   "nota": "ok"
+  },
+  {
+   "passo": "cores: texto e palavra falada SALVAM (sem 400); mesma cor nas duas fileiras desabilitada",
+   "ok": false,
+   "nota": "BUG: mudar cor da legenda volta 400 da API (1 PUTs 400): 400 PUT /api/v1/creatives/cmwp07inv015g22sjerotsulp/editor {\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid request.\",\"statusCode\":400,\"details\":{\"fields\":[{\"field\":\"layers[0].style.fontId\",\"rule\":\"not_editable\"},{\"field\":\"layers[0].style.background\",\"rule\":\"not_editable\"},{\"field\":\"layers[0].sty"
+  },
+  {
+   "passo": "tamanho P/M/G muda a caixa da legenda E SALVA (sem erro de API)",
+   "ok": false,
+   "nota": "BUG: salvar tamanho falha. PUT 400 apos Grande: 1, apos Pequena: 2; banner de erro Grande=1 Pequena=1; ultimo erro=400 PUT /api/v1/creatives/cmwp07inv015g22sjerotsulp/editor {\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid request.\",\"statusCode\":400,\"details\":{\"fields\":[{\"field\":\"layers[0].st"
+  },
+  {
+   "passo": "celular: video fixo no topo na aba Estilo (sticky), menor, e botoes >= 48 px",
+   "ok": false,
+   "nota": "nao esta fixo: {\"top\":215,\"h\":421,\"pos\":\"sticky\",\"vh\":284,\"scroll\":0}"
+  },
+  {
+   "passo": "celular: em Textos/Video o video NAO e fixo",
+   "ok": true,
+   "nota": "sem sticky em Textos; Refazer/codigo escondidos; sem rolagem lateral"
+  },
+  {
+   "passo": "B queimada: sem camada caption, sem arrasto; clicar mostra cadeado + info + Ver enquadramento",
+   "ok": true,
+   "nota": "hits=Your video|Headline band|Burned caption|Headline aviso=\"This caption is part of the video, so it can't be moved or changed.\n\nOpen framing\""
+  },
+  {
+   "passo": "B: tentar arrastar a queimada nao muda nada (nenhum PUT)",
+   "ok": true,
+   "nota": "celular: sem arrasto por desenho"
+  },
+  {
+   "passo": "B: Ver enquadramento leva pra aba Video; a faixa info some ao trocar de aba",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "B: Baixar liberado e sem export (sem mudanca)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "H headline: sem cartao Legenda, sem camada caption, sem info nova",
+   "ok": true,
+   "nota": "sem cartao de controles; hits=Your video|Headline band|Burned caption|Headline"
+  }
+ ],
+ "erros": [
+  "Failed to load resource: the server responded with a status of 409 (Conflict)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+ ]
+}

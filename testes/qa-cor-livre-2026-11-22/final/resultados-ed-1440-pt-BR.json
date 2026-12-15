@@ -1,0 +1,61 @@
+{
+ "res": [
+  {
+   "passo": "A bolinha arco-iris existe no fim de texto e palavra, focavel, aria-label com \"Qualquer cor\", habilitada, nao marcada",
+   "ok": true,
+   "nota": "ok; bolinha 30x30"
+  },
+  {
+   "passo": "Texto: arrastar (5 inputs + change) para cor fora da lista: previa muda, anel marcado, PUT 200",
+   "ok": true,
+   "nota": "PUTs +1 (5 inputs); pixels 0->1662; anel=#2a9d8f"
+  },
+  {
+   "passo": "Desfazer: o gesto inteiro e 1 passo (um clique em Desfazer volta a cor anterior ao gesto)",
+   "ok": false,
+   "nota": "foram precisos 5 cliques em Desfazer para voltar (esperado 1); antes#1: disabled=false ; antes#2: disabled=false ; antes#3: disabled=false ; antes#4: disabled=false ; antes#5: disabled=false"
+  },
+  {
+   "passo": "Texto livre de novo (#2A9D8F) e Palavra livre (#E76F51): ambos salvam sem 400",
+   "ok": true,
+   "nota": "pixels palavra #E76F51=417"
+  },
+  {
+   "passo": "Palavra = mesma cor do texto pela bolinha livre NAO e aplicada",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "Bolinhas antigas continuam: Amarelo no texto marca o radio e desmarca o anel livre",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "passo": "Salvar + recarregar mantem as cores livres (texto #2A9D8F, palavra #E76F51)",
+   "ok": true,
+   "nota": "#2a9d8f #e76f51"
+  },
+  {
+   "passo": "Cor da marca (aba Estilo): bolinha livre; cor livre muda a peca (brand) e salva; recarregar mantem",
+   "ok": true,
+   "nota": "pixels marca 0->2196; doc={\"version\":3,\"clips\":[],\"trim\":null,\"layers\":[{\"id\":\"caption\",\"style\":{\"color\":\"#2A9D8F\",\"highlightColor\":\"#E76F51\"}}],\"captionWords\":[],\"templateOpts\":{\"brand\""
+  },
+  {
+   "passo": "Exportar com cor livre: POST export antes do download, render leva as cores, sem 400",
+   "ok": true,
+   "nota": "download=QA_1122_FRAME-QUESTION-BOX_9x16.mp4 seq=POST editor/export > GET cmwrzmmfp00t222odbybqg59g/download edicao={\"color\":\"#2A9D8F\",\"stroke\":\"#000000\",\"highlight\":\"#E76F51\"} brand={\"name\":\"QA Offer A\",\"color\":\"#00B050\",\"accent\":\"#00B050\",\"handle\":\"@qaalfa\",\"initials\":\"QA\"} opts=null"
+  },
+  {
+   "passo": "Legenda do tipo queimada continua travada, sem bolinha livre (peca headline)",
+   "ok": true,
+   "nota": "ok"
+  },
+  {
+   "passo": "Somente-leitura: bolinha desabilitada (peca publicada)",
+   "ok": true,
+   "nota": "ok"
+  }
+ ],
+ "erros": [],
+ "falhasHttp": []
+}
